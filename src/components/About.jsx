@@ -1,42 +1,46 @@
-import { Brain, Eye, Monitor, Server } from "lucide-react";
-import { about } from "../siteData";
-
-const icons = {
-  backend: Server,
-  frontend: Monitor,
-  vision: Eye,
-  genai: Brain,
-};
+import SectionHeader from "./SectionHeader";
+import portrait from "../../image/Images.png";
+import { about, daemons } from "../siteData";
 
 export default function About() {
   return (
-    <section className="section section-alt" id="about" aria-labelledby="about-heading">
-      <div className="container about-layout">
-        <div className="about-copy-col">
-          <header className="section-heading reveal">
-            {/* <p className="eyebrow">About</p> */}
-            <h2 id="about-heading">About Me</h2>
-          </header>
-          <div className="about-copy reveal">
-            {about.paragraphs.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
+    <section className="band" id="about" aria-labelledby="about-heading">
+      <div className="wrap stack">
+        <SectionHeader
+          command="cat"
+          file="./about_me.md"
+          index="01"
+          label="ABOUT ME"
+          meta="STATE: PERSISTED // ENCODING: UTF-8"
+        />
+        <div className="panel reveal">
+          <h2 id="about-heading" className="sr-only">
+            About Me
+          </h2>
+          <div className="about-intro">
+            <div className="about-copy">
+              {about.paragraphs.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
+            <figure className="about-portrait">
+              <figcaption>BUFFER // PORTRAIT</figcaption>
+              <img src={portrait} alt="Portrait of Rohan Kumar" />
+            </figure>
+          </div>
+          <div className="rule" />
+          <p className="daemon-kicker">SYSTEM_PROCESSES: ENGINEERING DOMAINS ({daemons.length} RUNNING)</p>
+          <div className="daemon-grid" data-reveal-group>
+            {daemons.map((daemon) => (
+              <article className={`daemon reveal-item tone-${daemon.tone}${daemon.wide ? " is-wide" : ""}`} key={daemon.id}>
+                <h3>{daemon.name}</h3>
+                <p>{daemon.text}</p>
+                <p className="daemon-status">
+                  <span>STATUS:</span> ACTIVE
+                </p>
+              </article>
             ))}
           </div>
-        </div>
-
-        <div className="about-cards" data-reveal-group>
-          {about.cards.map((card) => {
-            const Icon = icons[card.id];
-            return (
-              <article className="info-card reveal-item" key={card.id}>
-                <span className="icon-wrap" aria-hidden="true">
-                  <Icon size={18} />
-                </span>
-                <h3>{card.title}</h3>
-                <p>{card.text}</p>
-              </article>
-            );
-          })}
         </div>
       </div>
     </section>

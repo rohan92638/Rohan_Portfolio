@@ -1,30 +1,36 @@
-import { GraduationCap } from "lucide-react";
+import SectionHeader from "./SectionHeader";
 import { education } from "../siteData";
 
 export default function Education() {
-  return (
-    <section className="section" id="education" aria-labelledby="education-heading">
-      <div className="container">
-        <header className="section-heading reveal">
-          {/* <p className="eyebrow">Education</p> */}
-          <h2 id="education-heading">Education</h2>
-        </header>
+  const width = `${(Number(education.cgpa) / Number(education.scale)) * 100}%`;
 
-        <article className="edu-card">
-          <div className="edu-main">
-            <span className="icon-wrap" aria-hidden="true">
-              <GraduationCap size={20} />
-            </span>
-            <div>
-              <p className="period">{education.period}</p>
-              <h3>{education.degree}</h3>
-              <p className="edu-school">{education.school}</p>
+  return (
+    <section className="band" id="education" aria-labelledby="education-heading">
+      <div className="wrap stack">
+        <SectionHeader
+          command="cat /proc/cpuinfo"
+          args="| grep"
+          file='"education"'
+          index="05"
+          label="EDUCATION"
+          meta="STATUS: VERIFIED CREDENTIAL"
+        />
+        <article className="panel edu-panel reveal">
+          <div>
+            <p className="edu-kicker">SPECIFICATION_TYPE: ACADEMIC_QUALIFICATION</p>
+            <h2 id="education-heading">{education.degree}</h2>
+            <p className="edu-dept">Department: {education.department}</p>
+            <p className="edu-school">{education.school}</p>
+            <p className="edu-period">{education.period}</p>
+          </div>
+          <div className="cgpa-block">
+            <span>CUMULATIVE GPA</span>
+            <strong>{education.cgpa}</strong>
+            <span>OUT OF {education.scale} SCALE</span>
+            <div className="meter" aria-hidden="true">
+              <span style={{ width }} />
             </div>
           </div>
-          <p className="cgpa">
-            <span>CGPA</span>
-            {education.cgpa}
-          </p>
         </article>
       </div>
     </section>

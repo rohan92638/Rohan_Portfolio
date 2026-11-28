@@ -1,65 +1,46 @@
-import { useEffect, useRef } from "react";
-import { gsap, motionEnabled, ScrollTrigger } from "../motion";
-import { experience } from "../siteData";
+import SectionHeader from "./SectionHeader";
+import { experience, profile } from "../siteData";
 
 export default function Experience() {
-  const sectionRef = useRef(null);
-
-  useEffect(() => {
-    const root = sectionRef.current;
-    if (!root || !motionEnabled()) return undefined;
-
-    const ctx = gsap.context(() => {
-      gsap.from(".timeline-line", {
-        scaleY: 0,
-        duration: 0.9,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: ".timeline",
-          start: "top 80%",
-          toggleActions: "play none none none",
-        },
-      });
-
-      gsap.from(".timeline-item", {
-        y: 30,
-        opacity: 0,
-        duration: 0.75,
-        stagger: 0.12,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: ".timeline",
-          start: "top 85%",
-          toggleActions: "play none none none",
-        },
-      });
-    }, root);
-
-    ScrollTrigger.refresh();
-    return () => ctx.revert();
-  }, []);
-
   return (
-    <section className="section section-alt" id="experience" ref={sectionRef} aria-labelledby="experience-heading">
-      <div className="container">
-        <header className="section-heading reveal">
-          {/* <p className="eyebrow">Experience</p> */}
-          <h2 id="experience-heading">Work Experience</h2>
-        </header>
-
-        <div className="timeline">
-          <span className="timeline-line" aria-hidden="true" />
-          <ol>
-          {experience.map((job, index) => (
-            <li className={`timeline-item ${index % 2 === 0 ? "is-left" : "is-right"}`} key={job.role}>
-              <span className="timeline-node" aria-hidden="true" />
-              <article className="timeline-card">
-                <p className="period">{job.period}</p>
+    <section className="band" id="experience" aria-labelledby="experience-heading">
+      <div className="wrap stack">
+        <SectionHeader
+          command="git log"
+          args="--stat"
+          file="./experience"
+          index="03"
+          label="PROFESSIONAL EXPERIENCE"
+          meta={`ORIGIN/MAIN • ENTRIES: ${experience.length}`}
+        />
+        <div className="panel reveal">
+          <h2 id="experience-heading" className="sr-only">
+            Professional Experience
+          </h2>
+          <div className="org-row">
+            <p>
+              <span className="org-tag">ORG</span>
+              Hailiot Technologies (formerly Epsum Labs), Bhubaneswar
+            </p>
+            <span className="org-meta">CORP_NODE: EPSUM_LABS</span>
+          </div>
+          <ol className="git-log">
+            {experience.map((job, index) => (
+              <li className={index === 0 ? "is-head" : "is-parent"} key={`${job.role}-${job.period}`}>
+                <div className="commit-meta">
+                  <span>{job.period}</span>
+                  <span className="period-chip">{job.company}</span>
+                </div>
                 <h3>{job.role}</h3>
-                <p className="company">{job.company}</p>
+                <p className="author">
+                  Author: {profile.name} &lt;{profile.email}&gt;
+                </p>
                 <ul>
                   {job.responsibilities.map((item) => (
-                    <li key={item}>{item}</li>
+                    <li key={item}>
+                      <span aria-hidden="true">+</span>
+                      {item}
+                    </li>
                   ))}
                 </ul>
                 <ul className="chip-row" aria-label="Technologies used">
@@ -67,9 +48,8 @@ export default function Experience() {
                     <li key={item}>{item}</li>
                   ))}
                 </ul>
-              </article>
-            </li>
-          ))}
+              </li>
+            ))}
           </ol>
         </div>
       </div>

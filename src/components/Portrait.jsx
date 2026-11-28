@@ -7,13 +7,8 @@ export default function Portrait({ className = "" }) {
 
   return (
     <div className={`portrait ${className}`.trim()}>
-      <span className="portrait-block" aria-hidden="true" />
       {showPhoto ? (
-        <img
-          src={profile.profileImage}
-          alt="Portrait of Rohan Kumar"
-          onError={() => setFailed(true)}
-        />
+        <img src={profile.profileImage} alt="Portrait of Rohan Kumar" onError={() => setFailed(true)} />
       ) : (
         <div className="portrait-fallback" role="img" aria-label="Profile photo placeholder">
           <span>RK</span>

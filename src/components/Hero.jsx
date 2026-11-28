@@ -1,8 +1,6 @@
 import { useEffect, useState } from "react";
-import { ChevronDown, Download, Github, Linkedin, Mail } from "lucide-react";
-import Portrait from "./Portrait";
-import { gsap, motionEnabled } from "../motion";
 import { hero, profile, terminal } from "../siteData";
+import { gsap, motionEnabled } from "../motion";
 
 export default function Hero() {
   const [reduced] = useState(() => !motionEnabled());
@@ -10,7 +8,7 @@ export default function Hero() {
 
   useEffect(() => {
     if (reduced || step >= terminal.lines.length) return undefined;
-    const delay = terminal.lines[step].kind === "cmd" ? 380 : 240;
+    const delay = terminal.lines[step].kind === "cmd" ? 340 : 220;
     const timer = window.setTimeout(() => setStep((value) => value + 1), delay);
     return () => window.clearTimeout(timer);
   }, [reduced, step]);
@@ -20,8 +18,8 @@ export default function Hero() {
     const ctx = gsap.context(() => {
       const timeline = gsap.timeline({ defaults: { ease: "power3.out" } });
       timeline
-        .from(".hero-copy > *", { y: 28, opacity: 0, duration: 0.7, stagger: 0.08 }, 0.1)
-        .from(".hero-visual", { y: 24, opacity: 0, duration: 0.8 }, 0.25);
+        .from(".hero-copy > *", { y: 18, opacity: 0, duration: 0.55, stagger: 0.06 }, 0.05)
+        .from(".hero-visual", { y: 16, opacity: 0, duration: 0.6 }, 0.15);
     });
     return () => ctx.revert();
   }, []);
@@ -30,75 +28,72 @@ export default function Hero() {
 
   return (
     <section className="hero" id="top" aria-labelledby="hero-heading">
-      <div className="hero-gridlines" aria-hidden="true" />
-      <div className="hero-scan" aria-hidden="true" />
-      <div className="hero-glow hero-glow-blue" aria-hidden="true" />
       <div className="hero-glow hero-glow-green" aria-hidden="true" />
-      <div className="hero-shapes" aria-hidden="true">
-        <span className="shape shape-ring" />
-        <span className="shape shape-square" />
-        <span className="shape shape-dot" />
-        <span className="shape shape-line" />
-        <span className="shape shape-line-vertical" />
-      </div>
-
-      <div className="container hero-layout">
+      <div className="hero-glow hero-glow-cyan" aria-hidden="true" />
+      <div className="wrap hero-layout">
         <div className="hero-copy">
-          <p className="eyebrow">{hero.eyebrow}</p>
-          <h2 id="hero-heading">
-            Rohan <span>Kumar</span>
-          </h2>
+          <p className="whoami">
+            <span className="tok-ai">user@rohan-sys:~$</span>
+            <span>whoami</span>
+            <span className="tok-dim">→</span>
+            <strong>rohan_kumar</strong>
+            <i className="caret" aria-hidden="true" />
+          </p>
+          <p className="echo-line">
+            <span className="tok-ai">$</span>
+            <span className="tok-cyan">echo</span>
+            <span className="tok-amber">&quot;Hello World;&quot;</span>
+          </p>
+          <h1 id="hero-heading">{hero.headline}</h1>
           <p className="hero-role">{profile.role}</p>
+          <p className="hero-domains">
+            Python Full-Stack <span>|</span> Computer Vision <span>|</span> Generative AI
+          </p>
           <p className="lede">{hero.summary}</p>
+          <div className="hero-actions">
+            <a className="btn btn-primary" href="#projects">
+              $ ./explore_projects.sh
+            </a>
+            <a className="btn btn-secondary" href={profile.resume} download={profile.resumeName}>
+              $ curl -O resume.pdf
+            </a>
+          </div>
+          <p className="host-links">
+            <span>HOST_LINKS:</span>
+            <a href={profile.github} target="_blank" rel="noreferrer">
+              <b>[gh]</b> /rohan92638
+            </a>
+            <span className="tok-dim">/</span>
+            <a href={profile.linkedin} target="_blank" rel="noreferrer">
+              <b>[in]</b> /rohan-kumar
+            </a>
+            <span className="tok-dim">/</span>
+            <a href={profile.emailHref} target="_blank" rel="noreferrer">
+              <b>[mail]</b> {profile.email}
+            </a>
+          </p>
           <ul className="badge-row" aria-label="Technologies">
             {hero.badges.map((badge) => (
               <li key={badge}>{badge}</li>
             ))}
           </ul>
-          <div className="hero-actions">
-            <a className="btn btn-primary" href="#projects">
-              View Projects
-            </a>
-            <a className="btn btn-secondary" href={profile.resume} download>
-              <Download size={16} aria-hidden="true" />
-              Download Resume
-            </a>
-          </div>
-          <ul className="social-row" aria-label="Profiles">
-            <li>
-              <a href={profile.github} target="_blank" rel="noreferrer">
-                <Github size={16} aria-hidden="true" />
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href={profile.linkedin} target="_blank" rel="noreferrer">
-                <Linkedin size={16} aria-hidden="true" />
-                LinkedIn
-              </a>
-            </li>
-            <li>
-              <a href={profile.emailHref}>
-                <Mail size={16} aria-hidden="true" />
-                Email
-              </a>
-            </li>
-          </ul>
         </div>
 
         <div className="hero-visual">
-          <Portrait />
-          <div className="terminal" aria-label="Developer terminal">
+          <div className="terminal" aria-label="Profile terminal">
             <div className="terminal-bar">
-              <span className="terminal-dots" aria-hidden="true">
+              <span className="traffic" aria-hidden="true">
                 <i />
                 <i />
                 <i />
               </span>
-              <span>{terminal.prompt}</span>
-              <span>bash</span>
+              <span>{terminal.title}</span>
+              <span className="tok-ai">PROFILE</span>
             </div>
             <div className="terminal-body">
+              <p className="term-cmd">
+                <span className="tok-cyan">{terminal.prompt}$</span> cat ./profile
+              </p>
               {visible.map((line, index) => {
                 if (line.kind === "chips") {
                   return (
@@ -109,25 +104,26 @@ export default function Hero() {
                     </ul>
                   );
                 }
-
                 return (
-                  <p key={`${line.text}-${index}`} className={line.kind === "cmd" ? "is-cmd" : line.tone === "ai" ? "is-ai" : "is-out"}>
+                  <p
+                    key={`${line.text}-${index}`}
+                    className={line.kind === "cmd" ? "is-cmd" : line.tone === "ai" ? "is-ai" : "is-out"}
+                  >
                     {line.text}
                     {index === visible.length - 1 && step < terminal.lines.length ? (
-                      <span className="caret" aria-hidden="true" />
+                      <i className="caret" aria-hidden="true" />
                     ) : null}
                   </p>
                 );
               })}
+              <p className="term-foot">
+                <span>session: local profile</span>
+                <span className="tok-ai">not live telemetry</span>
+              </p>
             </div>
           </div>
         </div>
       </div>
-
-      <a className="scroll-cue" href="#about">
-        Scroll
-        <ChevronDown size={16} aria-hidden="true" />
-      </a>
     </section>
   );
 }
